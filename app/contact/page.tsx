@@ -1,56 +1,34 @@
+import { Practice } from "@/components/Practice";
 import { Suspense } from "react";
-
 import { InquiryForm } from "@/components/InquiryForm";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
-
+export const dynamic = "force-dynamic";
+const title = "Contact Ivan Khanine for ITAM Consulting";
+const description = "Contact Ivan Khanine at OneTime Labs about a hardware audit, software renewal, ServiceNow CMDB cleanup or print fleet migration.";
 export const metadata = {
-  title: "Contact",
-  description:
-    "Contact OneTime Labs about IT asset management, CMDB improvements, license optimization, inventory systems, and related enterprise services.",
+  title, description, alternates: {canonical:"/contact"},
+  openGraph:{title:title+" | OneTime Labs",description,url:"/contact",siteName:"OneTime Labs",type:"website",images:["/brand/otl-mark.png"]}
 };
-
-export default function ContactPage() {
-  return (
-    <>
-      <SiteHeader />
-      <main className="otl-company-page otl-compact-contact-page">
-        <section className="otl-compact-contact-heading">
-          <div className="otl-shell">
-            <span className="otl-eyebrow">CONTACT</span>
-            <h1>Tell us what needs fixing.</h1>
-            <p>Tell us what you track today, which systems you use, and what needs to improve. A rough overview is enough.</p>
-          </div>
-        </section>
-
-        <section className="otl-shell otl-compact-contact-layout">
-          <aside className="otl-compact-contact-details">
-            <div>
-              <span>GENERAL</span>
-              <strong>inquiry@onetimelabs.net</strong>
-            </div>
-            <div>
-              <span>SUPPORT</span>
-              <strong>support@onetimelabs.net</strong>
-            </div>
-            <div>
-              <span>ONSITE</span>
-              <strong>Racine · Milwaukee · Chicago</strong>
-            </div>
-            <div>
-              <span>REMOTE</span>
-              <strong>National engagements welcome</strong>
-            </div>
-          </aside>
-
-          <div className="otl-contact-form-stage">
-            <Suspense fallback={<div className="inquiry-form">Loading contact form...</div>}>
-              <InquiryForm />
-            </Suspense>
-          </div>
-        </section>
-      </main>
-      <SiteFooter />
-    </>
-  );
+export default function Page(){
+  return <Practice path="/contact" title={title}>
+    <div className="wash">
+    <div className="wrap section duo">
+    <div>
+    <div className="label">Contact OneTime Labs</div>
+    <h1>Talk to Ivan Khanine</h1>
+    <p>What’s coming up for your team? Include the systems you use, the approximate number of devices or licenses, and any deadlines.</p>
+    <p>Please leave out passwords, asset lists and confidential records.</p>
+    <a className="line" href="mailto:inquiry@onetimelabs.net">inquiry@onetimelabs.net ↗</a>
+    </div>
+<div className="enquiry">{process.env.RESEND_API_KEY ? <Suspense fallback={<p>Loading inquiry form…</p>}>
+    <InquiryForm />
+    </Suspense> : <>
+    <h2>Project inquiries</h2>
+    <p>Email Ivan directly to discuss inventory, licensing or ServiceNow consulting.</p>
+    <a className="action" href="mailto:inquiry@onetimelabs.net?subject=ITAM%20consulting">Email Ivan ↗</a>
+    </>}<p className="existing">Already working with us? <a className="line" href="/support">Open the help desk →</a>
+    </p>
+    </div>
+    </div>
+    </div>
+  </Practice>
 }

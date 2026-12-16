@@ -1,20 +1,59 @@
-import type {Metadata} from "next";
-import Link from "next/link";
-import {ArrowRight, ArrowUpRight, Check, Database, Workflow} from "lucide-react";
-import {SiteHeader} from "@/components/SiteHeader";
-import {SiteFooter} from "@/components/SiteFooter";
-import {itamServices, deliverySteps, recordOptions, siteCopy} from "@/lib/itam-site-copy";
-import s from "./services.module.css";
+import { Practice } from "@/components/Practice";
 
-export const metadata: Metadata={
- title:"IT Asset Management Services | HAM, SAM & CMDB",
- description:"ITAM consulting and implementation: hardware asset management, software licensing, CMDB governance, inventory reconciliation, and lifecycle automation.",
+const title = "ITAM Services for Hardware, Software and ServiceNow";
+const description = "Compare IT asset management consulting services and deliverables for hardware reconciliation, software renewals, CMDB data quality and print fleet migrations.";
+export const metadata = {
+  title, description, alternates: {canonical:"/services/itam"},
+  openGraph:{title:title+" | OneTime Labs",description,url:"/services/itam",siteName:"OneTime Labs",type:"website",images:["/brand/otl-mark.png"]}
 };
-export default function ITAMServicesPage(){return <><SiteHeader/><main className={s.page}>
- <section className={s.hero}><div className={s.shell}><p className={s.kicker}>IT ASSET MANAGEMENT SERVICES</p><h1>Asset management that works after the project ends.</h1><p>{siteCopy.heroDescription}</p><div className={s.links}><Link className={s.button} href="/contact?topic=itam">Discuss your environment <ArrowUpRight size={16}/></Link><Link href="/#itam">Back to overview <ArrowRight size={15}/></Link></div></div></section>
- <section className={s.content}><div className={s.shell}><div className={s.heading}><p>WHAT WE CAN TAKE ON</p><h2>Scoped services or an end-to-end program.</h2><span>Start with one asset class, one dataset, or a full ITAM operating model. The work is defined around your platforms, control gaps, and business requirements.</span></div>
- <div className={s.list}>{itamServices.map(x=><article key={x.number}><div className={s.left}><small>{x.number}</small><h3>{x.title}</h3><p>{x.short}</p></div><div className={s.right}><p>{x.detail}</p><ul>{x.tasks.map(t=><li key={t}><Check size={14}/>{t}</li>)}</ul><div className={s.deliverable}><b>What changes:</b> {x.output}</div></div></article>)}</div></div></section>
- <section className={s.methods}><div className={s.shell}><div><p className={s.kicker}>PLATFORM OPTIONS</p><h2>Build what you need. Keep what already works.</h2><p className={s.methodCopy}>{siteCopy.platformIntro}</p></div><div className={s.options}>{recordOptions.map((x,i)=><article key={x.title}>{i===0?<Workflow size={25}/>:<Database size={25}/>}<h3>{x.title}</h3><p>{x.body}</p></article>)}</div></div></section>
- <section className={s.steps}><div className={s.shell}><div className={s.heading}><p>DELIVERY</p><h2>Four practical stages.</h2></div><div className={s.stepGrid}>{deliverySteps.map(x=><article key={x.step}><span>{x.step}</span><h3>{x.title}</h3><p>{x.body}</p></article>)}</div><p className={s.toolNote}>Prefer to assess your current program first? Our <Link href="/itam">public 30-day ITAM checklist</Link> is also available as a separate planning tool.</p></div></section>
- <section className={s.cta}><div className={s.shell}><div><h2>Tell us what's not adding up.</h2><p>We'll start with your environment, existing data, and what needs to change.</p></div><Link className={s.button} href="/contact?topic=itam">Contact OneTime Labs <ArrowUpRight size={16}/></Link></div></section>
- </main><SiteFooter/></>}
+export default function Page(){
+  return <Practice path="/services/itam" title={title}>
+    <div className="wash">
+    <div className="wrap section">
+    <div className="label">Scope and deliverables</div>
+    <h1>IT asset management services</h1>
+    <p className="intro">Start with the decision you need to make. A hardware refresh, a software renewal and a CMDB cleanup each call for different evidence.</p>
+<nav className="jump" aria-label="On this page">
+    <a href="#hardware">Hardware</a>
+    <a href="#software">Software</a>
+    <a href="#cmdb">ServiceNow</a>
+    <a href="#print">Print fleets</a>
+    </nav>
+    </div>
+    </div>
+<div className="wrap rows">
+<section id="hardware">
+    <h2>Hardware inventory reconciliation</h2>
+    <div>
+    <p>We compare purchasing, receiving and disposal records with endpoint data from tools such as Intune and Jamf. We match devices by serial number and asset tag, then work with site contacts to verify equipment that discovery tools miss.</p>
+    <h3>What you receive</h3>
+    <p>A reconciled asset register and a list of exceptions by site, owner and next action. We flag assets that need a physical count or proof of disposal.</p>
+    </div>
+    </section>
+<section id="software">
+    <h2>Software license review</h2>
+    <div>
+    <p>Before renewal, we compare contracts and purchase history with assigned seats, installations and usage in ServiceNow or Flexera. We check the publisher’s licensing terms before recommending a change.</p>
+    <h3>What you receive</h3>
+    <p>A license position by product, a list of seats to review with managers and a renewal worksheet that separates confirmed savings from potential savings.</p>
+    </div>
+    </section>
+<section id="cmdb">
+    <h2>ServiceNow CMDB data quality</h2>
+    <div>
+    <p>We trace a sample of devices through discovery, imports and manual updates. We compare the asset record with its configuration item and check how each source updates ownership, location and lifecycle status.</p>
+    <h3>What you receive</h3>
+    <p>A field-by-field record of which source should take precedence, duplicate records for review and test cases to confirm that the next import preserves corrections.</p>
+    </div>
+    </section>
+<section id="print">
+    <h2>Print fleet inventory and migration</h2>
+    <div>
+    <p>We reconcile printer serial numbers, queues, meter readings and contract schedules before a vendor change. Site contacts help verify equipment that moved or went offline.</p>
+    <h3>What you receive</h3>
+    <p>A site-by-site inventory, a replacement and pickup schedule, and a list of exceptions to resolve with the outgoing vendor before final billing.</p>
+    </div>
+    </section>
+</div>
+  </Practice>
+}

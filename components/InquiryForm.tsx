@@ -14,7 +14,7 @@ const productOptions = [
 
 const topicOptions = [
   { value: "private-it", label: "Private Client IT Concierge / Executive Technology" },
-  { value: "itam", label: "IT asset management / CMDB / SAM" },
+  { value: "itam", label: "IT asset management consulting" },
   { value: "general-inventory", label: "Warehouse, retail or general asset inventory" },
   { value: "business", label: "Business solutions consultation" },
   { value: "business-web", label: "Website / booking / customer-facing service" },
@@ -94,7 +94,7 @@ export function InquiryForm() {
     return (
       <div className="inquiry-success" role="status">
         <span className="eyebrow">Message sent</span>
-        <h2>Got it.</h2>
+        <h2>Thank you for your inquiry.</h2>
         <p>Your message is on its way to OneTime Labs. We will reply to the email address you provided.</p>
         <button className="button button--ink" type="button" onClick={() => setStatus("idle")}>
           Send another message
@@ -142,12 +142,12 @@ export function InquiryForm() {
       </label>
 
       <label>
-        <span>What are you trying to do?</span>
+        <span>Project details</span>
         <textarea
           name="message"
-          rows={8}
+          rows={5}
           maxLength={6000}
-          placeholder="Tell us the problem, what you are looking at, or what you want to know."
+          placeholder="Which records or decisions do you need help with?"
           required
         />
       </label>
@@ -159,7 +159,7 @@ export function InquiryForm() {
 
       <div className="inquiry-form__footer">
         <button className="button button--ink" type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Sending..." : "Send to OneTime Labs"}
+          {status === "sending" ? "Sending..." : "Send inquiry"}
         </button>
         <p>Replies go to the email address you enter above.</p>
       </div>

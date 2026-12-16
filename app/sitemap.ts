@@ -26,7 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/software`, changeFrequency: "weekly", priority: 0.85 },
     { url: `${base}/creator-tools`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/teleprompter`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${base}/experience`, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${base}/ivan-khanine`, changeFrequency: "monthly", priority: 0.75 },
     { url: `${base}/pricing`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/contact`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${base}/contribute`, changeFrequency: "monthly", priority: 0.65 },
