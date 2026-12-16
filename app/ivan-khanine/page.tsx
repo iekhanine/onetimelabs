@@ -26,7 +26,7 @@ export default function Page(){
 <section>
     <div>
     <h2>Enterprise experience</h2>
-    <p>My work on enterprise IT teams included the following assignments.</p>
+    
     </div>
     <div>
 <h3>Daimler Truck North America</h3>

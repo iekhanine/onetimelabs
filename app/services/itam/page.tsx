@@ -10,8 +10,8 @@ export default function Page(){
   return <Practice path="/services/itam" title={title}>
     <div className="wash">
     <div className="wrap section">
-    <div className="label">IT asset management services</div>
-    <h1>Scope and deliverables</h1>
+    <div className="label">Scope and deliverables</div>
+    <h1>IT asset management services</h1>
     <p className="intro">Start with the decision you need to make. A hardware refresh, a software renewal and a CMDB cleanup each call for different evidence.</p>
 <nav className="jump" aria-label="On this page">
     <a href="#hardware">Hardware</a>

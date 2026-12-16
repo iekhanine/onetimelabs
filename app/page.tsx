@@ -3,7 +3,7 @@ import { Monitor, Files, Database } from "lucide-react";
 const title = "IT Asset Management Consulting";
 const description = "OneTime Labs helps IT teams reconcile hardware inventories, review software licenses and correct ServiceNow CMDB records. Work directly with Ivan Khanine.";
 export const metadata = {
-  title, description, alternates: {canonical:"/"},
+  title: {absolute: title+" | OneTime Labs"}, description, alternates: {canonical:"/"},
   openGraph:{title:title+" | OneTime Labs",description,url:"/",siteName:"OneTime Labs",type:"website",images:["/brand/otl-mark.png"]}
 };
 export default function Page(){
@@ -11,7 +11,7 @@ export default function Page(){
     <section className="hero">
     <div className="wrap split">
 <div>
-    <div className="label">Independent advisory services</div>
+    <div className="label">Hardware · Software · CMDB</div>
 <h1>IT asset management <em>consulting</em>
     </h1>
 <p className="intro">OneTime Labs helps IT teams reconcile equipment inventories, review software licenses before renewal, and correct asset records in ServiceNow.</p>
@@ -27,7 +27,7 @@ export default function Page(){
     </section>
 <section className="wrap section" id="services">
 <div className="label">Consulting services</div>
-<h2>Where we can help</h2>
+<h2>Hardware, licensing and asset data</h2>
 <div className="columns">
 <a href="/services/itam#hardware">
     <Monitor aria-hidden="true"/>
@@ -56,7 +56,7 @@ export default function Page(){
     <div className="wrap section duo">
     <div>
     <div className="label">Inside an engagement</div>
-    <h2>When a laptop shows up twice</h2>
+    <h2>One laptop, two locations</h2>
     </div>
 <div>
     <p>Intune shows a laptop in use. ServiceNow lists the same serial number in a stockroom. Which record should your team trust?</p>

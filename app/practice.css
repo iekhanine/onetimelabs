@@ -107,3 +107,6 @@
 
 .practice .section{padding-inline:0}
 .practice footer nav{font-size:14px;gap:clamp(12px,2vw,32px)}
+
+.practice .rows section{scroll-margin-top:32px}
+@media(max-width:390px){.practice .label{font-size:10px;letter-spacing:1px}.practice .label:before{width:18px}.practice .links{gap:15px}.practice .links a{font-size:13px}}
