@@ -1,27 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
-import {siteCopy} from "@/lib/itam-site-copy";
-
-export function SiteHeader() {
-  return (
-    <header className="otl-store-header otl-store-header--compact">
-      <div className="otl-shell otl-compact-header">
-        <Link className="otl-brand" href="/" aria-label="OneTime Labs home">
-          <Image src="/brand/otl-mark.png" alt="" width={36} height={36} priority />
-          <div><strong>OneTime Labs</strong><span>{siteCopy.specialty}</span></div>
-        </Link>
-        <nav className="otl-compact-nav" aria-label="Primary navigation">
-          <Link href="/services/itam">ITAM Services</Link>
-          <Link href="/services/private-it">Private IT Concierge</Link>
-          <Link href="/experience">Experience</Link>
-          <Link href="/business">Other Solutions</Link>
-          <Link href="/itam">ITAM Toolkit</Link>
-          <Link href="/support">Help Desk</Link>
-        </nav>
-        <div className="otl-compact-header-actions">
-          <Link href="/contact?topic=itam">Discuss a Project</Link>
-        </div>
-      </div>
-    </header>
-  );
-}
+export function SiteHeader(){return <div className="practice">
+<header><div className="wrap bar">
+  <a className="word" href="/"><img src="/brand/otl-mark.png" width="54" height="54" alt=""/>OneTime Labs</a>
+  <nav aria-label="Main"><a href="/services/itam">Services</a><a href="/ivan-khanine">About Ivan</a><a href="/support">Help desk</a></nav>
+  <a className="action" href="/contact">Contact <span aria-hidden="true">↗</span></a>
+</div></header></div>}

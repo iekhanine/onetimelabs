@@ -1,26 +1,84 @@
-import Image from "next/image";
-import Link from "next/link";
-import {ArrowUpRight,Check,ClipboardCheck,Database,HardDrive,Headphones,RefreshCcw,ShieldCheck} from "lucide-react";
-import s from "./home-simple.module.css";
-
-const services=[
- {icon:HardDrive,title:"IT asset inventory",problem:"Equipment is missing, duplicated, unassigned or poorly tracked.",work:"We compare physical assets with existing records, verify ownership and location, then correct the inventory.",result:"A reconciled asset register and a list of exceptions that still need action."},
- {icon:ShieldCheck,title:"Software & license management",problem:"Installed software, purchasing and license entitlements don't agree.",work:"We reconcile discovery, deployment and entitlement data, identify unused licenses and document compliance gaps.",result:"License positions, recovery opportunities and an actionable remediation list."},
- {icon:Database,title:"ServiceNow & CMDB",problem:"Your CMDB is full of stale, duplicate or disconnected records.",work:"We review sources, identifiers and lifecycle rules, then clean data and establish sustainable update workflows.",result:"More reliable assets and configuration items with documented ownership."},
- {icon:Headphones,title:"Technical support",problem:"You need hands-on help with a computer, application, network or printer.",work:"Open a support ticket. We review the issue, reply through your private ticket, and arrange attended remote support when useful.",result:"A documented resolution, support history and follow-up actions."}
-];
-const steps=[
- {n:"01",title:"Show us the problem",detail:"Tell us what isn't working, or complete a focused assessment of your IT environment."},
- {n:"02",title:"We verify it",detail:"We inspect the relevant tools, inventory records and actual devices, with your authorization."},
- {n:"03",title:"We fix the gaps",detail:"We correct data, implement controls, troubleshoot systems and document changes."},
- {n:"04",title:"You get the handoff",detail:"You receive updated records, a clear issue list, recommendations and a practical next-step plan."}
-];
-export default function Home(){return <div className={s.page}>
-<header className={s.header}><div className={s.wrap}><Link href="/" className={s.brand}><Image src="/brand/otl-mark.png" alt="" width={36} height={36} priority/><span>OneTime <strong>Labs</strong></span></Link><nav aria-label="Main navigation"><a href="#services">Services</a><a href="#process">How it works</a><Link href="/support">Help Desk</Link></nav><Link href="/contact" className={s.headerAction}>Contact <ArrowUpRight size={15}/></Link></div></header>
-<main>
-<section className={s.hero}><div className={s.wrap}><div className={s.heroCopy}><div className={s.eyebrow}>IT ASSET MANAGEMENT · SYSTEMS · SUPPORT</div><h1>We find what's wrong with your IT environment. Then we help fix it.</h1><p>OneTime Labs works with businesses to verify hardware, reconcile software licenses, clean up ServiceNow/CMDB records and resolve technical problems. Practical implementation—not just an assessment report.</p><div className={s.actions}><Link href="/contact" className={s.primary}>Discuss a project <ArrowUpRight size={16}/></Link><Link href="/support" className={s.secondary}>Open a support ticket</Link></div></div><div className={s.example}><div className={s.exampleHead}><ClipboardCheck size={18}/><strong>What a typical engagement looks like</strong></div><div className={s.exampleRow}><span>Problem</span><p>Asset records don't match devices in use.</p></div><div className={s.exampleRow}><span>Our work</span><p>Inventory, cross-check, investigate and correct discrepancies.</p></div><div className={s.exampleRow}><span>Deliverable</span><p>Updated register, exception log and ongoing process controls.</p></div><div className={s.exampleFoot}><Check size={17}/> Work inside your existing environment where possible</div></div></div></section>
-<section className={s.services} id="services"><div className={s.wrap}><div className={s.sectionIntro}><span className={s.eyebrow}>WHAT WE DO</span><h2>Four ways we help.</h2><p>Each engagement starts with the issue you actually need solved.</p></div><div className={s.grid}>{services.map((x)=>{const Icon=x.icon;return <article key={x.title} className={s.service}><div className={s.serviceTitle}><Icon size={21}/><h3>{x.title}</h3></div><div className={s.line}><strong>The problem</strong><p>{x.problem}</p></div><div className={s.line}><strong>What we do</strong><p>{x.work}</p></div><div className={s.line}><strong>You receive</strong><p>{x.result}</p></div></article>})}</div><Link href="/services/itam" className={s.textLink}>More about enterprise ITAM services <ArrowUpRight size={16}/></Link></div></section>
-<section className={s.process} id="process"><div className={s.wrap}><div className={s.sectionIntro}><span className={s.eyebrow}>OUR PROCESS</span><h2>How we work together.</h2></div><div className={s.steps}>{steps.map(x=><div key={x.n}><span>{x.n}</span><h3>{x.title}</h3><p>{x.detail}</p></div>)}</div></div></section>
-<section className={s.bottom}><div className={s.wrap}><div><span className={s.eyebrow}>GET STARTED</span><h2>Need a specific IT problem solved?</h2><p>Tell us what you have, what's not working and what success would look like.</p></div><div className={s.bottomActions}><Link href="/contact" className={s.primary}>Request a consultation <ArrowUpRight size={16}/></Link><Link href="/assess" className={s.secondary}>Take an IT assessment</Link></div></div></section>
-</main><footer className={s.footer}><div className={s.wrap}><div className={s.brand}><Image src="/brand/otl-mark.png" width={28} height={28} alt=""/> OneTime Labs</div><nav><Link href="/services/itam">ITAM</Link><Link href="/support">Support</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link></nav><small>© {new Date().getFullYear()} OneTime Labs</small></div></footer>
-</div>}
+import { Practice } from "@/components/Practice";
+import { Monitor, Files, Database } from "lucide-react";
+const title = "IT Asset Management Consulting";
+const description = "OneTime Labs helps IT teams reconcile hardware inventories, review software licenses and correct ServiceNow CMDB records. Work directly with Ivan Khanine.";
+export const metadata = {
+  title, description, alternates: {canonical:"/"},
+  openGraph:{title:title+" | OneTime Labs",description,url:"/",siteName:"OneTime Labs",type:"website",images:["/brand/otl-mark.png"]}
+};
+export default function Page(){
+  return <Practice path="/" title={title}>
+    <section className="hero">
+    <div className="wrap split">
+<div>
+    <div className="label">Independent advisory services</div>
+<h1>IT asset management <em>consulting</em>
+    </h1>
+<p className="intro">OneTime Labs helps IT teams reconcile equipment inventories, review software licenses before renewal, and correct asset records in ServiceNow.</p>
+<div className="links">
+    <a className="action" href="/contact">Discuss a project <span aria-hidden="true">↗</span>
+    </a>
+    <a className="line" href="#services">Explore services <span aria-hidden="true">↓</span>
+    </a>
+    </div>
+    </div>
+<img className="art" src="/brand/asset-stack.svg" alt="" width="640" height="520"/>
+</div>
+    </section>
+<section className="wrap section" id="services">
+<div className="label">Consulting services</div>
+<h2>Where we can help</h2>
+<div className="columns">
+<a href="/services/itam#hardware">
+    <Monitor aria-hidden="true"/>
+    <h3>Hardware inventory</h3>
+    <p>Match purchase and receiving records to devices in use. Find missing equipment, duplicate records and assets still assigned to former employees.</p>
+    <b>Inventory reconciliation <span aria-hidden="true">→</span>
+    </b>
+    </a>
+<a href="/services/itam#software">
+    <Files aria-hidden="true"/>
+    <h3>Software licensing</h3>
+    <p>Compare license terms with installations, assignments and usage. Identify licenses you can reassign before you buy more seats.</p>
+    <b>License review <span aria-hidden="true">→</span>
+    </b>
+    </a>
+<a href="/services/itam#cmdb">
+    <Database aria-hidden="true"/>
+    <h3>ServiceNow CMDB</h3>
+    <p>Trace conflicting records back to their source. Decide which system owns each field and how to handle exceptions when the next import runs.</p>
+    <b>CMDB data quality <span aria-hidden="true">→</span>
+    </b>
+    </a>
+</div>
+    </section>
+<section className="ink" id="process">
+    <div className="wrap section duo">
+    <div>
+    <div className="label">Inside an engagement</div>
+    <h2>When a laptop shows up twice</h2>
+    </div>
+<div>
+    <p>Intune shows a laptop in use. ServiceNow lists the same serial number in a stockroom. Which record should your team trust?</p>
+    <p>We check the last device check-in against the receiving log and the user assignment. If the laptop went out without a checkout record, we document the handoff and correct the stock count.</p>
+    <p>Your team gets the reconciled inventory, a list of devices that still need a physical check, and a checkout procedure for the next shipment.</p>
+    <a className="line" href="/services/itam">Review the deliverables <span aria-hidden="true">→</span>
+    </a>
+    </div>
+    </div>
+    </section>
+<section className="wrap section duo" id="itam">
+    <div>
+    <div className="label">Your consultant</div>
+    <h2>Ivan Khanine</h2>
+    <p>As founder of OneTime Labs, Ivan works with IT, procurement and finance teams to settle discrepancies between what they bought and what people use.</p>
+    <a className="line" href="/ivan-khanine">Ivan’s experience <span aria-hidden="true">→</span>
+    </a>
+    </div>
+    <div className="proof">
+    <strong>25,000+</strong>
+    <p>Hardware and software assets Ivan managed on assignment at Daimler Truck North America.</p>
+    </div>
+    </section>
+  </Practice>
+}
